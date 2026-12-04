@@ -10,7 +10,7 @@ English | [简体中文](README.zh-CN.md)
 
 "You can only ask for what you can imagine" ([poteto](https://x.com/poteto/status/2128224903812006072)). An agent can't act on "make it feel smoother". It can act on **perceived latency**, **optimistic UI**, **layout shift**, **progressive disclosure** and **undo over confirm**, because each of those words names a behavior you can check.
 
-This list collects 57 such words in 7 groups, plus 6 system words that leak into the UI. Each entry gives a one-line meaning, a prompt you can ask an agent for, and a primary source.
+This list collects 57 such words in 7 groups, plus 8 system words that leak into the UI. Each entry gives a one-line meaning, a prompt you can ask an agent for, and a primary source.
 
 ## Contents
 
@@ -171,6 +171,8 @@ Users can't see the architecture, but they see its consequences.
 | cold start | The first launch is especially slow | "Cold start to interactive in < 1s; lazy-load anything not on the first screen." |
 | backpressure | The UI floods when production outpaces consumption | "Throttle rendering while streaming; long output must not freeze scrolling." |
 | eventual consistency | An edit reverts after refresh | "Guarantee read-your-writes after a write; local state wins over remote until synced." |
+| backoff with jitter | After an outage, every client retries at once and knocks the service over again | "Retry only transient failures (network error, 429, 503) on idempotent requests, with capped exponential backoff and full jitter (base 1s, cap 30s); allow at most 5 attempts in total, counting the first. Show 'Reconnecting in Ns' with a Retry now button that skips the current wait but uses one of the 5 attempts; after the 5th failure, stop retrying, hide Retry now and show the error." |
+| feature flag | A broken new feature stays broken for everyone until the next release | "Ship the new editor behind a flag that defaults off; switching it off at runtime restores the old behavior for every user without a deploy, and both paths have tests." |
 
 ## Example rewrite
 
@@ -205,6 +207,7 @@ flowchart LR
 - Words marked "community term" (animate the result, stable identity, juice, information density) have no formal definition and are used in their common sense.
 - "Friction log" is often attributed to Stripe's engineering culture, but there is no official Stripe write-up of it.
 - The 100ms, 400ms and CLS 0.1 thresholds have primary sources. The other numbers (60-second time to value, 5-second undo, 32px row height) are example values; tune them for your product.
+- Backoff with jitter and feature flag come from [Vineer's collection of engineering words](https://x.com/vineerpasam/status/2128536866387636702). Definitions follow the [AWS Builders' Library](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [Pete Hodgson on martinfowler.com](https://martinfowler.com/articles/feature-toggles.html).
 
 Further reading: [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Jakub Krehel on interface details](https://jakub.kr/writing/details-that-make-interfaces-feel-better), [Laws of UX](https://lawsofux.com/), [NN/g's 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), and pstack's [`/reframe`](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md), which suggests words for your own request.
 

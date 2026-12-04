@@ -9,7 +9,7 @@
 ## TL;DR
 
 - 「让它更好用」「感觉更丝滑」这种话，agent 只能猜。换成 **perceived latency、optimistic UI、layout shift、progressive disclosure、undo over confirm** 这类词，每个词背后都是一条能验证的行为。
-- 下面 57 个词分 7 组：**响应与速度感、动效、信息与导航、容错与信任、视觉一致、文案、产品判断**，外加 6 个**会漏到界面上的系统词**。
+- 下面 57 个词分 7 组：**响应与速度感、动效、信息与导航、容错与信任、视觉一致、文案、产品判断**，外加 8 个**会漏到界面上的系统词**。
 - 最值钱的 10 个（按「一句话就能改变产物」排序）：perceived latency、optimistic UI、layout shift、frequency-gated motion、progressive disclosure、affordance / signifier、undo over confirm、complete state coverage、pit of success、time to value。
 - 用法：写需求前先挑 3–5 个词，把「感觉」改写成「行为 + 验收」。[改写示例](#9-改写示例)。
 - 「能向 agent 要什么」中英两版，英文版可以直接贴进英文 prompt。
@@ -149,6 +149,8 @@ mindmap
 | cold start<br>冷启动 | 第一次打开特别慢 | 「冷启动到可交互 < 1s，延迟加载非首屏模块」<br>"Cold start to interactive in < 1s; lazy-load anything not on the first screen." |
 | backpressure<br>背压 | 生产快于消费时界面被淹 | 「流式输出时控制渲染频率，长输出不冻结滚动」<br>"Throttle rendering while streaming; long output must not freeze scrolling." |
 | eventual consistency<br>最终一致性 | 刚改完刷新又变回去 | 「写后读自己的写（read-your-writes），本地状态先于远端」<br>"Guarantee read-your-writes after a write; local state wins over remote until synced." |
+| backoff with jitter<br>带抖动的退避 | 故障恢复后所有客户端同时重试，服务又被打挂 | 「只对幂等请求的暂时性失败（网络错误、429、503）重试，用带上限的指数退避 + 全抖动（起步 1s、上限 30s）；含首次在内最多 5 次。界面显示『N 秒后重连』和『立即重试』，立即重试跳过当前等待，但计入这 5 次；第 5 次失败后停止重试、隐藏『立即重试』并显示错误」<br>"Retry only transient failures (network error, 429, 503) on idempotent requests, with capped exponential backoff and full jitter (base 1s, cap 30s); allow at most 5 attempts in total, counting the first. Show 'Reconnecting in Ns' with a Retry now button that skips the current wait but uses one of the 5 attempts; after the 5th failure, stop retrying, hide Retry now and show the error." |
+| feature flag<br>功能开关 | 新功能出问题，所有人都要等下个版本才能恢复 | 「新编辑器放在默认关闭的功能开关后面；运行时关掉开关，无需发版即可让所有用户回到旧行为，两条路径都有测试」<br>"Ship the new editor behind a flag that defaults off; switching it off at runtime restores the old behavior for every user without a deploy, and both paths have tests." |
 
 ## 9. 改写示例
 
@@ -188,6 +190,7 @@ flowchart LR
 - 标「社区词」的（animate the result、stable identity、juice、information density、friction log 的出处）没有正式定义，按常用含义使用。
 - friction log 常被归到 Stripe 的工程文化，但没有找到 Stripe 官方的一手说明，作为社区说法处理。
 - 阈值（100ms、400ms、CLS 0.1）有一手出处；其余数字（60 秒 time to value、5 秒 Undo、行高 32px）是示例值，按产品调整。
+- backoff with jitter、feature flag 来自 [Vineer 整理的工程词](https://x.com/vineerpasam/status/2128536866387636702)；定义按 [AWS Builders' Library](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) 和 [Pete Hodgson 在 martinfowler.com 的文章](https://martinfowler.com/articles/feature-toggles.html)。
 - 中文译名里有一部分是通行译法（感知延迟、渐进披露、幂等、优雅降级、峰终定律等），社区词（animate the result、stable identity、let the layout explain 等）的中文为意译，没有标准译名。
 
 ## 参考
