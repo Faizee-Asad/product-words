@@ -1,0 +1,4 @@
+# x.com blocks unauthenticated requests
+^https://x\.com/
+# GitHub Actions badges and issue form links resolve only after the repo exists
+^https://github\.com/sorrycc/product-words/

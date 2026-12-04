@@ -1,0 +1,55 @@
+name: New word
+description: Propose a word for the list
+title: "Add word: "
+labels: ["new word"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The English expert term.
+      placeholder: perceived latency
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Group
+      options:
+        - Responsiveness and perceived speed
+        - Motion
+        - Information and navigation
+        - Error tolerance and trust
+        - Visual consistency and stability
+        - Copy
+        - Product judgment
+        - System words that leak into the UI
+    validations:
+      required: true
+  - type: input
+    id: meaning
+    attributes:
+      label: Meaning
+      description: One plain sentence.
+      placeholder: How fast it feels, which is not the same as measured time.
+    validations:
+      required: true
+  - type: textarea
+    id: ask
+    attributes:
+      label: Ask the agent for
+      description: A concrete request with a behavior or threshold that can be verified.
+      placeholder: "Optimize perceived latency first: every click must produce a visible change within 100ms."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A primary source that uses the term this way. Leave empty for a community term.
+      placeholder: https://developer.mozilla.org/...
+  - type: input
+    id: chinese
+    attributes:
+      label: Chinese name (optional)
+      placeholder: 感知延迟

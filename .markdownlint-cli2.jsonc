@@ -1,0 +1,8 @@
+{
+  "config": {
+    // Tables and prose lines are long by nature
+    "MD013": false,
+    // <br> is used for line breaks inside table cells
+    "MD033": { "allowed_elements": ["br"] }
+  }
+}
